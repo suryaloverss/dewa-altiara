@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undangan Dewa &amp; Altiara</title>
+<meta name="claude:search" content="Undangan pernikahan digital Dewa dan Altiara berisi judul, tanggal, lokasi, kolom doa, dan rekening. Nuansa baby blue, pink lembut, krem, dan sage.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fredoka:wght@500&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#cfe4f2;--pink:#f6d5dc;--cream:#fff9ee;--sage:#a9bfa3;--ink:#34463f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.6 "DM Sans",sans-serif;text-align:center}
+main{max-width:460px;margin:auto}
+section{padding:56px 24px}
+h1{font:96px/.95 Sacramento,cursive}
+h2{font:500 26px Fredoka,sans-serif;margin-bottom:12px}
+.hero{background:var(--blue);min-height:88vh;display:flex;flex-direction:column;justify-content:center;border-radius:0 0 50% 50%/0 0 90px 90px}
+.date{background:var(--pink);border-radius:220px 220px 24px 24px;margin:32px 24px;padding:64px 16px 40px}
+.date b{display:block;font:500 104px/1 Fredoka,sans-serif}
+a.btn,button{display:inline-block;background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:11px 22px;font:600 15px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;margin-top:16px}
+input,textarea{width:100%;padding:12px;border:1.5px solid var(--sage);border-radius:12px;background:#fff;color:var(--ink);font:inherit;margin-top:10px}
+:focus-visible{outline:3px solid #6f9fc0;outline-offset:2px}
+li{list-style:none;text-align:left;border-bottom:1px solid var(--sage);padding:12px 0;overflow-wrap:anywhere}
+ul{padding:0;margin-top:20px}
+.gift{background:var(--sage);border-radius:40px 40px 0 0}
+.card{background:var(--cream);border-radius:16px;padding:20px;margin-top:16px}
+small{display:block;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<p>Kami menikah</p>
+<h1>Dewa<br>&amp;<br>Altiara</h1>
+<p>Muhammad Dewa Al Fath<br>Altiara Najwa Aulia Salsabilla</p>
+</section>
+
+<section class="date">
+<h2>Kamis</h2>
+<b>7</b>
+<h2>Januari 2027</h2>
+<p>Akad nikah pukul 10.00 WIB</p>
+</section>
+
+<section>
+<h2>Lokasi</h2>
+<p><strong>KUA Sukasari</strong><br>Jl. LPM No.1, Gegerkalong, Bandung</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=KUA+Sukasari+Jl.+LPM+No.1+Gegerkalong+Bandung">Buka di Maps</a>
+</section>
+
+<section>
+<h2>Kirim doa</h2>
+<input id="nama" maxlength="60" placeholder="Nama kamu" aria-label="Nama">
+<textarea id="doa" rows="3" maxlength="300" placeholder="Doa untuk Dewa dan Altiara" aria-label="Doa"></textarea>
+<button id="kirim">Kirim doa</button>
+<small id="info">Pratinjau: doa belum tersimpan.</small>
+<ul id="daftar"></ul>
+</section>
+
+<section class="gift">
+<h2>Rekening</h2>
+<p>Doa restu kamu sudah sangat berarti. Kalau ingin memberi hadiah:</p>
+<div class="card">
+<h2 id="norek">1393975966</h2>
+<p>a.n. Muhammad Dewa Al Fath</p>
+<button id="salin">Salin nomor</button>
+</div>
+</section>
+</main>
+<script>
+// Tempel URL Web App Google Apps Script di sini. Kosong = mode pratinjau.
+var URL_DOA="";
+var $=function(i){return document.getElementById(i)},list=[];
+function tampil(){$("daftar").textContent="";list.forEach(function(d){var li=document.createElement("li"),b=document.createElement("strong");b.textContent=d.n;li.append(b,document.createElement("br"),d.d);$("daftar").append(li)})}
+function muat(){if(!URL_DOA)return;fetch(URL_DOA).then(function(r){return r.json()}).then(function(x){list=x;tampil()}).catch(function(){$("info").textContent="Doa belum bisa dimuat. Coba buka ulang halamannya."})}
+if(URL_DOA)$("info").textContent="";
+$("kirim").onclick=function(){var t=this,n=$("nama").value.trim(),d=$("doa").value.trim();
+if(!n||!d){$("info").textContent="Isi nama dan doa dulu ya.";return}
+function ok(){list.unshift({n:n,d:d});tampil();$("doa").value="";$("info").textContent=URL_DOA?"Doa terkirim.":"Pratinjau: doa belum tersimpan."}
+if(!URL_DOA){ok();return}
+t.disabled=true;$("info").textContent="Mengirim...";
+fetch(URL_DOA,{method:"POST",body:JSON.stringify({n:n,d:d})}).then(function(r){return r.json()}).then(function(x){if(!x.ok)throw 0;ok()}).catch(function(){$("info").textContent="Gagal terkirim. Coba lagi ya."}).then(function(){t.disabled=false})};
+$("salin").onclick=function(){var b=this;navigator.clipboard.writeText($("norek").textContent).then(function(){b.textContent="Tersalin"},function(){b.textContent="Tekan lama nomornya untuk salin"})};
+muat();
+</script>
+</body>
+</html>
